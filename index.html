@@ -5,7 +5,7 @@
 <style>
   :root{--bg:#0d0a16;--card:rgba(255,255,255,.06);--line:rgba(191,148,255,.35);--tw:#9146ff;--y:#ffcc00;--cy:#22d3ee}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font-family:Rubik,sans-serif;display:flex;justify-content:center;padding:48px 16px;overflow-x:hidden}
+  body{margin:0;min-height:100vh;background:transparent;color:#fff;font-family:Rubik,sans-serif;display:flex;justify-content:center;padding:48px 16px;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:-20%;z-index:-1;opacity:.5;
     background:radial-gradient(circle at 30% 20%,rgba(145,70,255,.35),transparent 45%),radial-gradient(circle at 75% 80%,rgba(34,211,238,.18),transparent 45%);animation:bg 9s ease-in-out infinite alternate}
   @keyframes bg{to{transform:translate(8%,-6%) rotate(14deg) scale(1.1)}}
@@ -41,8 +41,15 @@
   a.btn.main{background:linear-gradient(135deg,rgba(145,70,255,.35),rgba(145,70,255,.12));border-color:var(--tw)}
   @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   footer{margin-top:28px;color:#8f83aa;font-size:13px}
+  .art{position:fixed;inset:-6%;z-index:-2;background:url(bg.png) 66% 30%/cover no-repeat;animation:kb 24s ease-in-out infinite alternate}
+  .art::after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(13,10,22,.55),rgba(13,10,22,.88) 55%,rgba(13,10,22,.95));}
+  @keyframes kb{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.12) translate(-2%,1%)}100%{transform:scale(1.05) translate(2%,-1%)}}
+  body{background-color:var(--bg)}
+  .redglow{position:fixed;left:-10%;top:10%;width:60vw;height:60vw;max-width:500px;max-height:500px;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(220,20,40,.35),transparent);filter:blur(20px);animation:pulse 4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.4;transform:scale(1.15)}}
 </style></head>
-<body><i class="orb" style="width:260px;height:260px;left:-60px;top:5%;background:rgba(145,70,255,.45)"></i><i class="orb" style="width:200px;height:200px;right:-40px;top:40%;background:rgba(34,211,238,.3);animation-duration:17s;animation-direction:alternate-reverse"></i><i class="orb" style="width:180px;height:180px;left:30%;bottom:-40px;background:rgba(255,0,110,.25);animation-duration:20s"></i><main>
+<body><div class="art"></div><i class="redglow"></i><i class="orb" style="width:260px;height:260px;left:-60px;top:5%;background:rgba(145,70,255,.45)"></i><i class="orb" style="width:200px;height:200px;right:-40px;top:40%;background:rgba(34,211,238,.3);animation-duration:17s;animation-direction:alternate-reverse"></i><i class="orb" style="width:180px;height:180px;left:30%;bottom:-40px;background:rgba(255,0,110,.25);animation-duration:20s"></i><main>
   <div class="av"><img src="avatar.jpg" onerror="this.remove()" alt="">L</div>
   <h1>LURFEEE</h1>
   <div class="sub">Rob Run, streams &amp; edits</div>
