@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lurfeee's Rob Run controller layout</title>
+<meta name="description" content="Add Lurfeee's Rob Run controller layout to your Steam.">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#10131c;color:#eef1f6;font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 18px 48px;text-align:center}
+img{display:block;width:min(260px,60vw);margin:0 auto;animation:bob 2.4s ease-in-out infinite}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:8px 0 20px}
+.add{display:inline-block;background:#ffcd14;color:#10131c;font-size:clamp(22px,5vw,30px);font-weight:800;text-decoration:none;padding:20px 44px;border-radius:14px;animation:glow 1.6s ease-in-out infinite}
+.add:hover{background:#ffe06a}.add:focus-visible{outline:4px solid #00e1d7;outline-offset:4px}
+.next{margin:22px auto 0;max-width:520px}.next b{color:#ffcd14}
+#again{background:#1c2232;border-radius:12px;padding:14px 18px;margin:20px auto 0;max-width:560px}
+#phone{color:#ffcd14;font-weight:700}
+h2{font-size:22px;margin:40px 0 12px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px;margin:0;text-align:left}
+dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #2a3145;padding:8px 0}dt{font-weight:700}dd{margin:0;color:#b9c2d3;text-align:right}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes glow{50%{box-shadow:0 0 0 10px #ffcd1433}}
+@media(prefers-reduced-motion:reduce){img,.add{animation:none}}
+</style></head><body><main>
+<img src="controller.png" alt="Game controller">
+<h1>Lurfeee's Rob Run controller layout</h1>
+<p id="phone" hidden>You're on a phone. Open this page on your gaming PC.</p>
+<a class="add" id="add" href="steam://controllerconfig/4262460/3859133438">Add to Steam</a>
+<p class="next">1. Your browser asks to open Steam. Click <b>Open</b>.<br>2. Steam shows the layout. Click <b>Apply Layout</b> at the bottom right.</p>
+<p id="again" hidden>Steam didn't pop up? Make sure Steam is open and you own Rob Run, look for the Steam window behind your browser, then press <b>Add to Steam</b> again.</p>
+<h2>What every button does</h2><dl id="k"></dl>
+</main><script>
+document.getElementById('k').innerHTML=[['A','Jump'],['B','Crouch'],['X, press','Interact'],['X, hold','Reload'],['Y','Drop cargo, hold to mask up'],['LT / RT','Aim / Shoot'],['LB / RB','Switch weapon'],['D-pad up','Inventory'],['D-pad right','Drop cargo'],['D-pad down','Emotes, car horn'],['D-pad left','Map'],['Left stick','Move, push in to sprint'],['Right stick','Look, push in for aim mode'],['View / Menu','Map / Pause menu']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+document.getElementById('add').onclick=()=>setTimeout(()=>{document.getElementById('again').hidden=false},2500);
+if(/Android|iPhone|iPad/i.test(navigator.userAgent))document.getElementById('phone').hidden=false;
+</script></body></html>
