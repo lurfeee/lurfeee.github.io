@@ -9,7 +9,7 @@ img{display:block;width:min(260px,60vw);margin:0 auto;animation:bob 2.4s ease-in
 h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:8px 0 20px}
 .add{display:inline-block;background:#ffcd14;color:#10131c;font-size:clamp(22px,5vw,30px);font-weight:800;text-decoration:none;padding:20px 44px;border-radius:14px;animation:glow 1.6s ease-in-out infinite}
 .add:hover{background:#ffe06a}.add:focus-visible{outline:4px solid #00e1d7;outline-offset:4px}
-.first{margin:0 auto 18px;max-width:520px;font-weight:600}.next{margin:22px auto 0;max-width:520px}.next b{color:#ffcd14}
+.first{margin:0 auto 18px;max-width:520px;font-weight:600}.next{margin:22px auto 0;max-width:520px;text-align:left;padding-left:28px}.next li{margin:8px 0}.next b{color:#ffcd14}
 #again{background:#1c2232;border-radius:12px;padding:14px 18px;margin:20px auto 0;max-width:560px}
 #phone{color:#ffcd14;font-weight:700}
 h2{font-size:22px;margin:40px 0 12px}
@@ -21,10 +21,18 @@ dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px sol
 <img src="controller.png" alt="Game controller">
 <h1>Lurfeee's Rob Run controller layout</h1>
 <p id="phone" hidden>You're on a phone. Open this page on your gaming PC.</p>
-<p class="first">Plug in your controller and open Steam first.<br>Steam won't show anything without a controller connected.</p>
-<a class="add" id="add" href="steam://controllerconfig/4262460/3859133438">Add to Steam</a>
-<p class="next">1. Your browser asks to open Steam. Click <b>Open</b>.<br>2. Steam shows the layout. Click <b>Apply Layout</b> at the bottom right.</p>
-<p id="again" hidden>Steam didn't pop up? Check that your controller is connected, Steam is open and you own Rob Run. Look for the Steam window behind your browser, then press <b>Add to Steam</b> again.</p>
+<p class="first">Plug in your controller and open Steam first. The controller icon only shows up in Steam when one is connected.</p>
+<a class="add" id="add" href="steam://nav/games/details/4262460">Open Rob Run in Steam</a>
+<ol class="next">
+<li>Press the button above. If your browser asks, click <b>Open</b>.</li>
+<li>On the Rob Run page, click the <b>controller icon</b> on the right side.</li>
+<li>Turn on <b>Use Steam Input Translation</b> if it's off.</li>
+<li>Click the layout name under <b>Current Button Layout</b>.</li>
+<li>Click <b>Search</b> at the top and type <b>Lurfeee</b>.</li>
+<li>Pick <b>Lurfeee's Rob Run Controller Layout</b>.</li>
+<li>Click <b>Apply Layout</b> at the bottom right. Done!</li>
+</ol>
+<p id="again" hidden>Steam didn't pop up? Look for it behind your browser. You can also open Steam yourself and click Rob Run in your library.</p>
 <h2>What every button does</h2><dl id="k"></dl>
 </main><script>
 document.getElementById('k').innerHTML=[['A','Jump'],['B','Crouch'],['X, press','Interact'],['X, hold','Reload'],['Y','Drop cargo, hold to mask up'],['LT / RT','Aim / Shoot'],['LB / RB','Switch weapon'],['D-pad up','Inventory'],['D-pad right','Drop cargo'],['D-pad down','Emotes, car horn'],['D-pad left','Map'],['Left stick','Move, push in to sprint'],['Right stick','Look, push in for aim mode'],['View / Menu','Map / Pause menu']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
